@@ -463,7 +463,7 @@ jobs:
     name: "Build ${{ matrix.recipe.component }} (aarch64)"
     needs: [setup-recipes, lint-shell-scripts]
     runs-on: ubuntu-24.04-arm
-    if: (github.event_name != 'schedule' || github.ref == 'refs/heads/update/components') && fromJSON(needs.setup-recipes.outputs.aarch64-matrix).length > 0
+    if: (github.event_name != 'schedule' || github.ref == 'refs/heads/update/components') && needs.setup-recipes.outputs.aarch64-matrix != '[]' && needs.setup-recipes.outputs.aarch64-matrix != ''
     strategy:
       matrix:
         recipe: ${{ fromJson(needs.setup-recipes.outputs.aarch64-matrix) }}
