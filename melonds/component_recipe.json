@@ -4,6 +4,7 @@
       "source_url": "net.kuribo64.melonDS",
       "source_type": "flatpak_id",
       "version": "$MELONDS_DESIRED_VERSION",
+      "version_aarch64": "$MELONDS_DESIRED_VERSION_AARCH64",
       "dest": "user",
       "extraction_type": "flatpak",
       "assets": [

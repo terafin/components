@@ -4,6 +4,7 @@
       "source_url": "com.steamgriddb.steam-rom-manager",
       "source_type": "flatpak_id",
       "version": "$STEAM_ROM_MANAGER_DESIRED_VERSION",
+      "version_aarch64": "$STEAM_ROM_MANAGER_DESIRED_VERSION_AARCH64",
       "dest": "user",
       "extraction_type": "flatpak",
       "assets": [

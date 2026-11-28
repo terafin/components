@@ -4,6 +4,7 @@
       "source_url": "rs.ruffle.Ruffle",
       "source_type": "flatpak_id",
       "version": "$RUFFLE_DESIRED_VERSION",
+      "version_aarch64": "$RUFFLE_DESIRED_VERSION_AARCH64",
       "dest": "user",
       "extraction_type": "flatpak",
       "assets": [

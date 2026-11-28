@@ -4,6 +4,7 @@
       "source_url": "org.azahar_emu.Azahar",
       "source_type": "flatpak_id",
       "version": "$AZAHAR_DESIRED_VERSION",
+      "version_aarch64": "$AZAHAR_DESIRED_VERSION_AARCH64",
       "dest": "user",
       "extraction_type": "flatpak",
       "assets": [

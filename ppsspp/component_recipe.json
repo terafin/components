@@ -4,6 +4,7 @@
       "source_url": "org.ppsspp.PPSSPP",
       "source_type": "flatpak_id",
       "version": "$PPSSPP_DESIRED_VERSION",
+      "version_aarch64": "$PPSSPP_DESIRED_VERSION_AARCH64",
       "dest": "user",
       "extraction_type": "flatpak",
       "assets": [

@@ -4,6 +4,7 @@
       "source_url": "org.mamedev.MAME",
       "source_type": "flatpak_id",
       "version": "$MAME_DESIRED_VERSION",
+      "version_aarch64": "$MAME_DESIRED_VERSION_AARCH64",
       "dest": "user",
       "extraction_type": "flatpak",
       "assets": [

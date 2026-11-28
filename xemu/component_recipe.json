@@ -4,6 +4,7 @@
       "source_url": "app.xemu.xemu",
       "source_type": "flatpak_id",
       "version": "$XEMU_DESIRED_VERSION",
+      "version_aarch64": "$XEMU_DESIRED_VERSION_AARCH64",
       "extraction_type": "flatpak",
       "assets": [
         {
@@ -84,6 +85,9 @@
       ]
     },
     {
+      "arches": [
+        "x86_64"
+      ],
       "source_url": "https://github.com/antangelo/xdvdfs/releases/download/{VERSION}/xdvdfs-linux-*.zip",
       "source_type": "github-release",
       "version": "latest",

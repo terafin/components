@@ -58,6 +58,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 2126.1.1
   export AZAHAR_DESIRED_VERSION="6739873b8d51ad294e1d8ac08f772d3e52ad5e7cd49b6d7404d5e01ec8227414"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export AZAHAR_DESIRED_VERSION_AARCH64="7dca3158d916628275422588dc1be55dfaad144aebd09cd824f86caee3b43590"
 
 
 # COOKER (Override)
@@ -85,6 +87,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 2609
   export DOLPHIN_DESIRED_VERSION="594afeb78ede945c8fe0e774649443cf12b0706188ce03bb3cd49e3004659e5b"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export DOLPHIN_DESIRED_VERSION_AARCH64="17788986e4b811e628e331cf13cc8ee40cf4db5c9b0d031d4196e3af6376100a"
 
 # COOKER (Override)
 # export DOLPHIN_DESIRED_VERSION="latest"
@@ -111,6 +115,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 0.289
  export MAME_DESIRED_VERSION="41ebdb5c266627f4d1f02ba11f8109e793d2381081b68afc48714dd48a703788"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export MAME_DESIRED_VERSION_AARCH64="7e0da1bbaea5667b53c6bb7c1e84c2705304d19a8dbb7ec3dcf69967d1d31043"
 
 # COOKER (Override)
 #  export MAME_DESIRED_VERSION="latest"
@@ -124,6 +130,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 1.1
   export MELONDS_DESIRED_VERSION="9c8ac146f909e365673fdf2eb711f588c0fdf72fce11fc05c9db698a88d269ba"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export MELONDS_DESIRED_VERSION_AARCH64="edb50265b68571711f1276e0869d7ccc86fcc572772388bc273fe9bf9ede1954"
 
 # COOKER (Override)
 # export MELONDS_DESIRED_VERSION="latest"
@@ -137,6 +145,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 1.20.4
   export PPSSPP_DESIRED_VERSION="193bbe95656ed696c8e5a5e42831ee8017d53514e9e0e0acaa3e1235e22089d3"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export PPSSPP_DESIRED_VERSION_AARCH64="678bf845ac9679ddf5d2be24ed39bc21b269a573b7ba07a1795175aaf4a57040"
 
 # COOKER (Override)
 # PPSSPP_DESIRED_VERSION="latest"
@@ -150,6 +160,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 0.6.0
  export RUFFLE_DESIRED_VERSION="8ba62e830fc7cbf6fbbaf7388dc202d2933b0d9126c99c7296c0bc6f93de6f2a"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export RUFFLE_DESIRED_VERSION_AARCH64="da3f38eab890a15d9ab9b4284fd1d5a0da7a68ed50d6e0a82c23b4685ff63152"
 
 # COOKER (Override)
 # export RUFFLE_DESIRED_VERSION="latest"
@@ -163,6 +175,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 2.5.44
   export STEAM_ROM_MANAGER_DESIRED_VERSION="c1eebb375d6ca39f4d417c4cb862a62099eb43a6fb2e3392977739770abee96f"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export STEAM_ROM_MANAGER_DESIRED_VERSION_AARCH64="358885d4bc71f2dab6bbd5cc8eedfbad9e35a3c336b3703f9249c1676a27d0a5"
 
 # COOKER (Override)
 # export STEAM_ROM_MANAGER_DESIRED_VERSION="latest"
@@ -176,6 +190,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 0.8.136
  export XEMU_DESIRED_VERSION="2f8b8889edcf69fb2ba2a8691371a7bb49febeba360e9c87555379c50ba946e9"
+# aarch64: Flathub commit hashes differ per architecture; same upstream release as above
+  export XEMU_DESIRED_VERSION_AARCH64="56e940a8b2ec81291df431867bf082f94068f1856beb231e4ee2225a4bb1274c"
 
 # COOKER (Override)
 # export XEMU_DESIRED_VERSION="latest"
