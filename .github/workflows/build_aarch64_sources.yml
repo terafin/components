@@ -1,0 +1,150 @@
+name: "Build aarch64 sources"
+
+# Builds Linux aarch64 binaries for components that have no upstream aarch64
+# Linux release (openbor, solarus, xroar, gzdoom, flips, primehack) and
+# publishes each one as a GitHub release asset on this repository. The
+# component recipes point their "source_url_aarch64" at these assets, so
+# alchemist can assemble the aarch64 component artifacts the same way it does
+# for x86_64.
+#
+# Release tag:   aarch64-<component>-<version>
+# Release asset: <component>-<version>-linux-aarch64.<tar.gz|zip>
+#
+# Each asset's internal layout matches what that component's recipe expects
+# from its x86_64 source; see automation-tools/aarch64-sources/build_*.sh.
+
+on:
+  workflow_dispatch:
+    inputs:
+      components:
+        description: 'Space-separated components to build (default: all)'
+        required: false
+        default: 'openbor solarus xroar gzdoom flips primehack'
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  FLIPS_VERSION: "198"
+  XROAR_VERSION: "1.12.1"
+  OPENBOR_TAG: "v7533"
+  SOLARUS_VERSION: "v2.1.3"
+  GZDOOM_VERSION: "4.14.2"
+  PRIMEHACK_TAG: "master-230724.27"
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      native: ${{ steps.pick.outputs.native }}
+      flatpak: ${{ steps.pick.outputs.flatpak }}
+    steps:
+      - id: pick
+        env:
+          REQUESTED: ${{ inputs.components || 'openbor solarus xroar gzdoom flips primehack' }}
+        run: |
+          native='[]'; flatpak='[]'
+          for c in $REQUESTED; do
+            case "$c" in
+              flips)     native=$(jq -c --arg v "$FLIPS_VERSION" '. + [{component:"flips", version:$v, asset:("flips-"+$v+"-linux-aarch64.zip")}]' <<< "$native") ;;
+              xroar)     native=$(jq -c --arg v "$XROAR_VERSION" '. + [{component:"xroar", version:$v, asset:("xroar-"+$v+"-linux-aarch64.tar.gz")}]' <<< "$native") ;;
+              openbor)   native=$(jq -c --arg v "$OPENBOR_TAG" '. + [{component:"openbor", version:$v, asset:("openbor-"+$v+"-linux-aarch64.tar.gz")}]' <<< "$native") ;;
+              gzdoom)    flatpak=$(jq -c --arg v "$GZDOOM_VERSION" '. + [{component:"gzdoom", version:$v, asset:("gzdoom-"+$v+"-linux-aarch64.tar.gz"), image:"freedesktop-25.08"}]' <<< "$flatpak") ;;
+              solarus)   flatpak=$(jq -c --arg v "$SOLARUS_VERSION" '. + [{component:"solarus", version:$v, asset:("solarus-"+$v+"-linux-aarch64.tar.gz"), image:"kde-6.9"}]' <<< "$flatpak") ;;
+              primehack) flatpak=$(jq -c --arg v "$PRIMEHACK_TAG" '. + [{component:"primehack", version:$v, asset:("primehack-"+$v+"-linux-aarch64.tar.gz"), image:"kde-6.7"}]' <<< "$flatpak") ;;
+              *) echo "::error::Unknown component $c"; exit 1 ;;
+            esac
+          done
+          echo "native=$native" >> "$GITHUB_OUTPUT"
+          echo "flatpak=$flatpak" >> "$GITHUB_OUTPUT"
+
+  # Plain toolchain builds on the native aarch64 runner
+  native:
+    needs: select
+    if: needs.select.outputs.native != '[]'
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.native) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          case "${{ matrix.component }}" in
+            flips)   sudo apt-get install -y build-essential pkg-config libgtk-3-dev zip ;;
+            xroar)   sudo apt-get install -y build-essential pkg-config libgtk-3-dev libpulse-dev libpng-dev libsdl2-dev libasound2-dev ;;
+            openbor) sudo apt-get install -y build-essential pkg-config libsdl2-dev libsdl2-gfx-dev libvorbis-dev libpng-dev libvpx-dev zlib1g-dev ;;
+          esac
+
+      - name: Build ${{ matrix.component }}
+        run: bash automation-tools/aarch64-sources/build_${{ matrix.component }}.sh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+          if-no-files-found: error
+
+  # Flatpak manifest builds, natively on aarch64 inside Flathub's builder image
+  flatpak:
+    needs: select
+    if: needs.select.outputs.flatpak != '[]'
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:${{ matrix.image }}
+      options: --privileged
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.flatpak) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ${{ matrix.component }}
+        run: bash automation-tools/aarch64-sources/build_${{ matrix.component }}.sh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+          if-no-files-found: error
+
+  publish:
+    needs: [select, native, flatpak]
+    if: ${{ !cancelled() && (needs.native.result == 'success' || needs.flatpak.result == 'success') }}
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish one release per component
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILDS: ${{ toJSON(fromJSON(format('[{0},{1}]', needs.select.outputs.native, needs.select.outputs.flatpak))) }}
+        run: |
+          set -euo pipefail
+          ls -l dist
+          jq -c '.[][]' <<< "$BUILDS" | while read -r b; do
+            component=$(jq -r .component <<< "$b")
+            version=$(jq -r .version <<< "$b")
+            asset=$(jq -r .asset <<< "$b")
+            tag="aarch64-$component-$version"
+            if [[ ! -f "dist/$asset" ]]; then
+              echo "::warning::$asset was not built, skipping $tag"
+              continue
+            fi
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              gh release upload "$tag" "dist/$asset" --clobber --repo "$GITHUB_REPOSITORY"
+            else
+              gh release create "$tag" "dist/$asset" --repo "$GITHUB_REPOSITORY" \
+                --target "$GITHUB_SHA" --latest=false \
+                --title "$component $version (Linux aarch64)" \
+                --notes "Linux aarch64 build of $component $version from automation-tools/aarch64-sources/build_$component.sh at $GITHUB_SHA."
+            fi
+          done
