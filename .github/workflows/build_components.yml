@@ -30,6 +30,7 @@ jobs:
     outputs:
       heavy-matrix: ${{ steps.set-matrix.outputs.heavy }}
       light-matrix: ${{ steps.set-matrix.outputs.light }}
+      aarch64-matrix: ${{ steps.set-matrix.outputs.aarch64 }}
       reference-tag: ${{ steps.reference-release.outputs.reference_tag }}
     steps:
       - uses: actions/checkout@v4
@@ -84,6 +85,17 @@ jobs:
 
           echo "heavy=$heavy_json" >> $GITHUB_OUTPUT
           echo "light=$light_json" >> $GITHUB_OUTPUT
+
+          # aarch64: every recipe whose first source has no "arches" list or lists aarch64
+          aarch64=()
+          for recipe in */component_recipe.json; do
+            [ -f "$recipe" ] || continue
+            if jq -e '.[][0] | (.arches // null) == null or (.arches | index("aarch64") != null)' "$recipe" > /dev/null; then
+              aarch64+=("$(jq -n --arg r "$recipe" --arg c "$(basename "$(dirname "$recipe")")" '{recipe:$r,component:$c}')")
+            fi
+          done
+          aarch64_json=$(printf '%s\n' "${aarch64[@]}" | jq -s -c .)
+          echo "aarch64=$aarch64_json" >> "$GITHUB_OUTPUT"
 
       - name: Fetch newest cooker reference versions (cooker push only)
         id: reference-release
@@ -447,8 +459,71 @@ jobs:
           name: ${{ env.artifact_name }}
           path: ${{ env.artifact_name }}/artifacts/*
 
+  build-aarch64:
+    name: "Build ${{ matrix.recipe.component }} (aarch64)"
+    needs: [setup-recipes, lint-shell-scripts]
+    runs-on: ubuntu-24.04-arm
+    if: (github.event_name != 'schedule' || github.ref == 'refs/heads/update/components') && fromJSON(needs.setup-recipes.outputs.aarch64-matrix).length > 0
+    strategy:
+      matrix:
+        recipe: ${{ fromJson(needs.setup-recipes.outputs.aarch64-matrix) }}
+      fail-fast: false
+    continue-on-error: true
+    env:
+      RD_ARCH: aarch64
+    steps:
+      # Clone Repository (pull_request_target)
+      - name: Clone Target Branch
+        if: github.event_name == 'pull_request_target'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          submodules: true
+
+      # Clone Repository (normal)
+      - name: Clone Components repo
+        if: github.event_name != 'pull_request_target'
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # Merge PR for validation
+      - name: Merge and Validate PR Code
+        if: github.event_name == 'pull_request_target'
+        run: |
+          echo "Fetching PR..."
+          git fetch origin pull/${{ github.event.pull_request.number }}/head:pr
+          git merge --no-ff pr || {
+            echo "Merge conflict detected.";
+            exit 1;
+          }
+          git log -1 --oneline
+
+      # Install Dependencies
+      - name: Install dependencies
+        run: curl "https://raw.githubusercontent.com/RetroDECK/components-template/main/automation_tools/install_dependencies.sh" | bash
+
+      # Run Build
+      - name: 'Alchemist: Run Build Artifacts (aarch64)'
+        run: |
+          if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            automation-tools/alchemist/alchemist.sh -v automation-tools/alchemist/desired_versions.sh -f "${{ matrix.recipe.recipe }}"
+          else
+            automation-tools/alchemist/alchemist.sh -f "${{ matrix.recipe.recipe }}"
+          fi
+
+      # Uploaded as <component>-aarch64; the release job moves it next to the x86_64 artifact
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.recipe.component }}-aarch64
+          path: |
+            ${{ matrix.recipe.component }}/artifacts/${{ matrix.recipe.component }}-aarch64.tar.gz
+            ${{ matrix.recipe.component }}/artifacts/${{ matrix.recipe.component }}-aarch64.tar.gz.sha
+          if-no-files-found: ignore
+
   Release_RetroDECK_Components:
-    needs: [build-light, build-heavy]
+    needs: [build-light, build-heavy, build-aarch64]
     runs-on: ubuntu-latest
     if: always() && (github.event_name != 'schedule' || github.ref == 'refs/heads/update/components')
     continue-on-error: ${{ github.ref != 'refs/heads/main' }}
@@ -479,6 +554,10 @@ jobs:
           for dir in downloaded-artifacts/*; do
             if [ -d "$dir" ]; then
               component_name=$(basename "$dir")
+              # aarch64 builds upload as <component>-aarch64 but belong in <component>/artifacts
+              if [[ "$component_name" == *-aarch64 && -d "${component_name%-aarch64}" ]]; then
+                component_name="${component_name%-aarch64}"
+              fi
               mkdir -p "$component_name/artifacts"
               mv -v "$dir"/* "$component_name/artifacts/"
             fi
@@ -543,6 +622,10 @@ jobs:
             if [[ -d "$artifacts_dir" ]]; then
               # Look for tar.gz files in artifacts
               for archive in "$artifacts_dir"/*.tar.gz; do
+                # The component version comes from the x86_64 artifact; skip <component>-<arch>.tar.gz
+                if [[ "$(basename "$archive")" == *-aarch64.tar.gz ]]; then
+                  continue
+                fi
                 if [[ -f "$archive" ]]; then
                   echo "Checking archive: $archive"
 
