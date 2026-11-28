@@ -2,8 +2,10 @@
   "duckstation": [
     {
       "source_url": "https://github.com/RetroDECK/Duckstation/releases/download/{VERSION}/DuckStation-x64.AppImage",
+      "source_url_aarch64": "https://github.com/stenzek/duckstation/releases/download/{VERSION}/DuckStation-arm64.AppImage",
       "source_type": "github_release",
       "version": "$DUCKSTATION_DESIRED_VERSION",
+      "version_aarch64": "$DUCKSTATION_DESIRED_VERSION_AARCH64",
       "extraction_type": "appimage",
       "assets": [
         {
@@ -24,6 +26,68 @@
         {
           "type": "dir",
           "source": "apprun-hooks",
+          "dest": "apprun-hooks"
+        },
+        {
+          "type": "create",
+          "dest": "component_version",
+          "contents": "$SOURCE_VERSION"
+        },
+        {
+          "type": "dir",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/rd_assets/rd_config",
+          "dest": "rd_config"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_functions.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_launcher.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_manifest.json",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_recipe.json",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_prepare.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_update.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        }
+      ],
+      "assets_aarch64": [
+        {
+          "type": "dir",
+          "source": "usr/bin",
+          "dest": "bin"
+        },
+        {
+          "type": "dir",
+          "source": "usr/lib",
+          "dest": "lib"
+        },
+        {
+          "type": "dir",
+          "source": "usr/plugins",
+          "dest": "plugins"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/rd_assets/aarch64/apprun-hooks/linuxdeploy-plugin-qt-hook.sh",
           "dest": "apprun-hooks"
         },
         {

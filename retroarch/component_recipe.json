@@ -2,8 +2,10 @@
   "retroarch": [
     {
       "source_url": "https://buildbot.libretro.com/stable/{VERSION}/linux/x86_64/RetroArch.7z",
+      "source_url_aarch64": "https://buildbot.libretro.com/nightly/linux/aarch64/RetroArch.7z",
       "source_type": "http",
       "version": "1.22.2",
+      "version_aarch64": "nightly",
       "extraction_type": "archive",
       "assets": [
         {
@@ -102,9 +104,59 @@
           "dest": "$COMPONENT_ARTIFACT_ROOT"
         }
       ],
+      "assets_aarch64": [
+        {
+          "type": "file",
+          "source": "retroarch",
+          "dest": "bin"
+        },
+        {
+          "type": "dir",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/rd_assets/rd_config",
+          "dest": "rd_config"
+        },
+        {
+          "type": "create",
+          "dest": "component_version",
+          "contents": "$SOURCE_VERSION"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_functions.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_launcher.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_manifest.json",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_recipe.json",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_prepare.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_update.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        }
+      ],
       "libs": []
     },
     {
+      "arches": [
+        "x86_64"
+      ],
       "source_url": "$EXTRACTED_PATH/RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage",
       "source_type": "local",
       "extraction_type": "appimage",
@@ -117,9 +169,166 @@
       ]
     },
     {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/info.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "$WORKDIR/cores"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/overlays.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "$WORKDIR/overlays"
+        },
+        {
+          "type": "merge",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/rd_assets/rd_extras/borders",
+          "dest": "$WORKDIR/overlays/borders"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/assets.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "assets"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/autoconfig.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "autoconfig"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/database-cursors.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "database/cursors"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/database-rdb.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "database/rdb"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/shaders_cg.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "$WORKDIR/shaders/shaders_cg"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/shaders_glsl.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "$WORKDIR/shaders/shaders_glsl"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "https://buildbot.libretro.com/assets/frontend/shaders_slang.zip",
+      "source_type": "http",
+      "extraction_type": "archive",
+      "assets": [
+        {
+          "type": "dir",
+          "source": ".",
+          "dest": "$WORKDIR/shaders/shaders_slang"
+        }
+      ]
+    },
+    {
+      "arches": [
+        "aarch64"
+      ],
+      "source_url": "$WORKDIR",
+      "source_type": "local",
+      "extraction_type": "local",
+      "assets": [
+        {
+          "type": "tar.gz",
+          "source": "shaders/.",
+          "dest": "rd_extras/shaders"
+        }
+      ]
+    },
+    {
       "source_url": "https://buildbot.libretro.com/stable/{VERSION}/linux/x86_64/RetroArch_cores.7z",
+      "source_url_aarch64": "https://buildbot.libretro.com/nightly/linux/aarch64/RetroArch_cores.7z",
       "source_type": "http",
       "version": "1.22.2",
+      "version_aarch64": "nightly",
       "extraction_type": "archive",
       "assets": [
         {
@@ -127,10 +336,18 @@
           "source": "RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage.home/.config/retroarch/cores",
           "dest": "$WORKDIR/cores"
         }
+      ],
+      "assets_aarch64": [
+        {
+          "type": "merge",
+          "source": "RetroArch-Linux-aarch64/RetroArch-Linux-aarch64.AppImage.home/.config/retroarch/cores",
+          "dest": "$WORKDIR/cores"
+        }
       ]
     },
     {
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/amiarcadia_libretro.so.zip",
+      "source_url_aarch64": "https://buildbot.libretro.com/{VERSION}/linux/aarch64/latest/amiarcadia_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
       "extraction_type": "archive",
@@ -144,6 +361,7 @@
     },
     {
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/citra_libretro.so.zip",
+      "source_url_aarch64": "https://buildbot.libretro.com/{VERSION}/linux/aarch64/latest/citra_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
       "extraction_type": "archive",
@@ -157,6 +375,7 @@
     },
     {
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/easyrpg_libretro.so.zip",
+      "source_url_aarch64": "https://buildbot.libretro.com/{VERSION}/linux/aarch64/latest/easyrpg_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
       "extraction_type": "archive",
@@ -169,6 +388,9 @@
       ]
     },
     {
+      "arches": [
+        "x86_64"
+      ],
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/fbalpha_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
@@ -182,6 +404,9 @@
       ]
     },
     {
+      "arches": [
+        "x86_64"
+      ],
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/mcsoftserve_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
@@ -196,6 +421,7 @@
     },
     {
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/pd777_libretro.so.zip",
+      "source_url_aarch64": "https://buildbot.libretro.com/{VERSION}/linux/aarch64/latest/pd777_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
       "extraction_type": "archive",
@@ -209,6 +435,7 @@
     },
     {
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/sameduck_libretro.so.zip",
+      "source_url_aarch64": "https://buildbot.libretro.com/{VERSION}/linux/aarch64/latest/sameduck_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
       "extraction_type": "archive",
@@ -221,6 +448,9 @@
       ]
     },
     {
+      "arches": [
+        "x86_64"
+      ],
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/vice_xcbm2_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
@@ -234,6 +464,9 @@
       ]
     },
     {
+      "arches": [
+        "x86_64"
+      ],
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/latest/vice_xcbm5x0_libretro.so.zip",
       "source_type": "http",
       "version": "nightly",
@@ -247,6 +480,9 @@
       ]
     },
     {
+      "arches": [
+        "x86_64"
+      ],
       "source_url": "https://buildbot.libretro.com/{VERSION}/linux/x86_64/RetroArch_cores.7z",
       "source_type": "http",
       "version": "nightly",
@@ -283,6 +519,13 @@
           "type": "file",
           "source": "Linux/x86-64/capsimg.so",
           "dest": "rd_extras/Amiga"
+        }
+      ],
+      "assets_aarch64": [
+        {
+          "type": "file-rename",
+          "source": "Raspberry Pi/aarch64/capsimage.so",
+          "dest": "rd_extras/Amiga/capsimg.so"
         }
       ]
     },

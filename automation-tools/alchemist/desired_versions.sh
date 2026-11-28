@@ -214,6 +214,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 0.0.42-20127
   export RPCS3_DESIRED_VERSION="latest"
+# aarch64: separate build repo (RPCS3/rpcs3-binaries-linux-arm64) with its own release tags
+  export RPCS3_DESIRED_VERSION_AARCH64="latest"
 
 # COOKER (Override)
 # export RPCS3_DESIRED_VERSION="latest"
@@ -284,6 +286,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # ------------------------------------------------------------------------------
 # MAIN (Stable)
   export DUCKSTATION_DESIRED_VERSION="preview"
+# aarch64: upstream stenzek/duckstation (the RetroDECK fork has no arm64 build)
+  export DUCKSTATION_DESIRED_VERSION_AARCH64="preview"
 
 # COOKER (Override)
 # export DUCKSTATION_DESIRED_VERSION="preview"
@@ -297,6 +301,8 @@ export DESIRED_QT5_RUNTIME_VERSION="5.15-25.08"
 # MAIN (Stable)
 # Version: 3.5.0
   export ES_DE_DESIRED_VERSION="latest"
+# aarch64: upstream ES-DE GitLab release (the RetroDECK fork has no aarch64 build)
+  export ES_DE_DESIRED_VERSION_AARCH64="latest"
 
 # COOKER (Override)
 #  export ES_DE_DESIRED_VERSION="latest"

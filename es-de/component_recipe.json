@@ -2,8 +2,11 @@
   "es-de": [
     {
       "source_url": "https://github.com/RetroDECK/ES-DE/releases/download/{VERSION}/ES-DE_x64_RetroDECK.AppImage",
+      "source_url_aarch64": "https://gitlab.com/es-de/emulationstation-de/-/releases/ES-DE_aarch64.AppImage",
       "source_type": "github_release",
+      "source_type_aarch64": "gitlab-release",
       "version": "$ES_DE_DESIRED_VERSION",
+      "version_aarch64": "$ES_DE_DESIRED_VERSION_AARCH64",
       "extraction_type": "appimage",
       "assets": [
         {
