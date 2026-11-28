@@ -114,15 +114,17 @@ get_gitlab_release_asset_url() {
 
   local grep_pattern="${pattern//\*/.*}"
 
+  # Release links whose URL does not end in the file name (e.g. .../package_files/<id>/download)
+  # are matched on the link name instead
   local assets
-  assets=$(echo "$response" | jq -r '.assets.links[].url')
+  assets=$(echo "$response" | jq -r '.assets.links[] | "\(.name)\t\(.url)"')
 
   local matched_url
-  while IFS= read -r url; do
+  while IFS=$'\t' read -r name url; do
     local filename
     filename=$(basename "$url" | sed 's/[?#].*//')
     log debug "Checking release url: $url"
-    if [[ "$filename" =~ ^${grep_pattern}$ ]]; then
+    if [[ "$filename" =~ ^${grep_pattern}$ || "$name" =~ ^${grep_pattern}$ ]]; then
       matched_url="$url"
       break
     fi

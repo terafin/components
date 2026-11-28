@@ -54,10 +54,15 @@ download() {
     final_url="$url"
   fi
 
-  # Check if URL contains wildcards (asset name pattern matching)
+  # Resolve the asset through the release API when the name has wildcards or the URL is a
+  # .../-/releases/<asset name> link rather than a direct download
   local asset_name
   asset_name=$(basename "$final_url")
-  if [[ "$asset_name" == *"*"* ]]; then
+  local saved_name=""
+  if [[ "$asset_name" != *"*"* && "$final_url" == */-/releases/* ]]; then
+    saved_name="$asset_name"
+  fi
+  if [[ "$asset_name" == *"*"* || -n "$saved_name" ]]; then
     log info "Resolving wildcard pattern: $asset_name"
     final_url=$(get_gitlab_release_asset_url "$instance" "$owner" "$repo" "$resolved_version" "$asset_name")
     if [[ $? -ne 0 || -z "$final_url" ]]; then
@@ -71,6 +76,9 @@ download() {
   if [[ -d "$dest" ]]; then # If dest is a directory, extract filename from URL
     local filename
     filename=$(basename "$final_url" | sed 's/[?#].*//')
+    if [[ -n "$saved_name" ]]; then
+      filename="$saved_name"
+    fi
     final_dest="$dest/$filename"
   fi
 
