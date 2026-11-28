@@ -24,6 +24,19 @@ log() {
   echo "[$1] $2" >&2
 }
 
+# Succeeds when a recipe object has no "arches" list or lists RD_ARCH in it
+recipe_obj_supports_arch() {
+  jq -e --arg arch "$RD_ARCH" '(.arches // null) == null or (.arches | index($arch) != null)' <<< "$1" > /dev/null
+}
+
+# Replace each key of a recipe object with its "<key>_<RD_ARCH>" variant, when one exists
+apply_arch_overrides() {
+  jq -c --arg sfx "_$RD_ARCH" '
+    . as $obj
+    | reduce (keys_unsorted[] | select(endswith($sfx))) as $k ($obj; .[$k | rtrimstr($sfx)] = $obj[$k])
+  ' <<< "$1"
+}
+
 transmute() {
   component_recipe_file=$(realpath "$1")
   WORKDIR="${2:-$DEFAULT_WORKDIR}"
@@ -48,6 +61,12 @@ transmute() {
     exit 1
   fi
 
+  # A component whose first source lists "arches" without RD_ARCH is not built for this architecture
+  if ! recipe_obj_supports_arch "$(jq -c --arg c "$COMPONENT_NAME" '.[$c][0]' <<< "$component_recipe_contents")"; then
+    log info "Component $COMPONENT_NAME does not support $RD_ARCH, skipping"
+    exit 0
+  fi
+
   log info "Building $COMPONENT_NAME for $RD_ARCH"
 
   if [[ -d "$WORKDIR" ]]; then # If a workdir already exists, clear it
@@ -58,6 +77,12 @@ transmute() {
   mkdir -p "$COMPONENT_ARTIFACT_ROOT"
 
   while read -r source_obj; do
+    if ! recipe_obj_supports_arch "$source_obj"; then
+      log info "Source $(jq -r '.source_url' <<< "$source_obj") does not support $RD_ARCH, skipping"
+      continue
+    fi
+    source_obj="$(apply_arch_overrides "$source_obj")"
+
     source_type="$(jq -r '.source_type' <<< $source_obj)"
     source_url="$(jq -r '.source_url' <<< $source_obj | envsubst)"
     export SOURCE_VERSION="$(jq -r '.version' <<< $source_obj | envsubst)"

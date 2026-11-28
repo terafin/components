@@ -115,6 +115,32 @@ A complete recipe looks like this:
 }
 ```
 
+## Architectures
+
+Alchemist builds for the architecture in `RD_ARCH` (`x86_64` or `aarch64`). When `RD_ARCH` is unset it
+defaults to the host's `uname -m`. `RD_ARCH` is exported, so recipes can use `$RD_ARCH` anywhere they use
+other variables.
+
+Two optional recipe fields handle architecture differences:
+
+- `"arches": ["x86_64"]` on a source entry builds that entry only for the listed architectures. When the
+  first entry of a recipe has `arches` without the current `RD_ARCH`, the whole component is skipped.
+- `"<key>_<arch>"` on a source entry replaces `<key>` when building for `<arch>`, for example
+  `source_url_aarch64`, `version_aarch64`, `extraction_type_aarch64` or `assets_aarch64`. Entries without
+  such keys are used unchanged.
+
+```json
+{
+  "source_url": "https://github.com/example/app/releases/download/{VERSION}/app-x86_64.AppImage",
+  "source_url_aarch64": "https://github.com/example/app/releases/download/{VERSION}/app-aarch64.AppImage",
+  "source_type": "github_release",
+  "version": "$APP_DESIRED_VERSION",
+  "extraction_type": "appimage"
+}
+```
+
+`x86_64` artifacts are named `<component>.tar.gz`; other architectures are named `<component>-<arch>.tar.gz`.
+
 ## Usage
 
 Run the alchemist from the components directory:
