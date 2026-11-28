@@ -37,6 +37,9 @@ git clone --quiet --depth 1 --branch "xroar-$XROAR_VERSION" https://github.com/R
   touch doc/version.texi doc/stamp-vti
   sleep 1
   touch doc/xroar.info
+  # Shipped GResource sources: regenerating them needs xmllint and the .raw icon
+  # files a release tarball doesn't carry either.
+  touch src/gtk2/gtk2.gresource.c src/gtk3/gtk3.gresource.c
 )
 
 host_args=()
