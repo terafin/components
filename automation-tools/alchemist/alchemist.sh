@@ -43,6 +43,13 @@ transmute() {
   component_recipe_contents=$(jq -r '.' "$component_recipe_file")
   export COMPONENT_NAME="$(jq -r '. | keys[]' <<< $component_recipe_contents)"
 
+  if [[ ! " $RD_SUPPORTED_ARCHES " == *" $RD_ARCH "* ]]; then
+    log error "Unsupported RD_ARCH \"$RD_ARCH\". Supported values: $RD_SUPPORTED_ARCHES"
+    exit 1
+  fi
+
+  log info "Building $COMPONENT_NAME for $RD_ARCH"
+
   if [[ -d "$WORKDIR" ]]; then # If a workdir already exists, clear it
     rm -rf "$WORKDIR"
   fi
@@ -115,13 +122,19 @@ transmute() {
       mkdir -p "$final_artifact_dir"
     fi
 
-    local artifact_tar_file="$final_artifact_dir/$COMPONENT_NAME.tar.gz"
+    # x86_64 artifacts keep the plain <component>.tar.gz name; other arches get a -<arch> suffix
+    local artifact_name="$COMPONENT_NAME"
+    if [[ "$RD_ARCH" != "x86_64" ]]; then
+      artifact_name="$COMPONENT_NAME-$RD_ARCH"
+    fi
+
+    local artifact_tar_file="$final_artifact_dir/$artifact_name.tar.gz"
     if [[ -f "$artifact_tar_file" ]]; then
       log warn "Existing $artifact_tar_file found, deleting before creating a new one."
       rm -f "$artifact_tar_file"
     fi
 
-    local artifact_sha_file="$final_artifact_dir/$COMPONENT_NAME.tar.gz.sha"
+    local artifact_sha_file="$final_artifact_dir/$artifact_name.tar.gz.sha"
     if [[ -f "$artifact_sha_file" ]]; then
       log warn "Existing sha file $artifact_sha_file found, deleting before creating a new one."
       rm -f "$artifact_sha_file"
@@ -149,6 +162,8 @@ transmute() {
     find "$final_artifact_dir" -mindepth 1 -maxdepth 1 \
             ! -name "$(basename "$artifact_tar_file")" \
             ! -name "$(basename "$artifact_sha_file")" \
+            ! -name "$COMPONENT_NAME.tar.gz" ! -name "$COMPONENT_NAME.tar.gz.sha" \
+            ! -name "$COMPONENT_NAME-*.tar.gz" ! -name "$COMPONENT_NAME-*.tar.gz.sha" \
             -exec rm -rf {} +
   else
     log info "--dry-run detected, skipping artifact compression and $WORKDIR cleanup"

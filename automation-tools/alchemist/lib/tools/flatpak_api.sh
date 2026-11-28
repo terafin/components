@@ -7,7 +7,7 @@ get_latest_flatpak_release_version() {
   local flatpak_id="$1"
 
   local response
-  response=$(flatpak remote-info --"$FLATPAK_DEFAULT_INSTALL_MODE" flathub "$flatpak_id" 2>&1)
+  response=$(flatpak remote-info --"$FLATPAK_DEFAULT_INSTALL_MODE" --arch="${RD_ARCH:-x86_64}" flathub "$flatpak_id" 2>&1)
   local flatpak_cmd_exit=$?
 
   if [[ "$flatpak_cmd_exit" -ne 0 ]]; then

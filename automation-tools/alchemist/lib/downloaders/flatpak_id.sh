@@ -27,18 +27,19 @@ download() {
   fi
   
   if [[ "$flatpak_install_mode" == "user" ]]; then
-    final_dest="$FLATPAK_USER_ROOT/app/$flatpak_id/current/$resolved_flatpak_version/files"
+    final_dest="$FLATPAK_USER_ROOT/app/$flatpak_id/$RD_ARCH/stable/$resolved_flatpak_version/files"
   elif [[ "$flatpak_install_mode" == "system" ]]; then
-    final_dest="$FLATPAK_SYSTEM_ROOT/app/$flatpak_id/current/$resolved_flatpak_version/files"
+    final_dest="$FLATPAK_SYSTEM_ROOT/app/$flatpak_id/$RD_ARCH/stable/$resolved_flatpak_version/files"
   else
     log warn "Provided Flatpak destination invalid. Valid options are \"user\" or \"system\". Defaulting to \"$FLATPAK_DEFAULT_INSTALL_MODE\" install type."
     flatpak_install_mode="$FLATPAK_DEFAULT_INSTALL_MODE"
-    final_dest="$FLATPAK_USER_ROOT/app/$flatpak_id/current/$resolved_flatpak_version/files"
+    final_dest="$FLATPAK_USER_ROOT/app/$flatpak_id/$RD_ARCH/stable/$resolved_flatpak_version/files"
   fi
 
   log info "Downloading: $flatpak_id"
   log info "Destination: $final_dest"
   log info "Flatpak Install Mode: $flatpak_install_mode"
+  log info "Flatpak Arch: $RD_ARCH"
 
   download_cmd() {
     install_flatpak "$flatpak_id" "$resolved_flatpak_version" "$flatpak_install_mode" "app" 2>&1
