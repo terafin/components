@@ -2,6 +2,8 @@
   "xroar": [
     {
       "source_url": "https://github.com/RetroDECK/XRoar/releases/download/{VERSION}/xroar.tar.gz",
+      "source_url_aarch64": "https://github.com/terafin/components/releases/download/aarch64-xroar-1.12.1/xroar-1.12.1-linux-aarch64.tar.gz",
+      "version_aarch64": "1.12.1",
       "source_type": "github_release",
       "version": "$XROAR_DESIRED_VERSION",
       "extraction_type": "archive",
