@@ -2,6 +2,8 @@
   "primehack": [
     {
       "source_url": "https://github.com/RetroDECK/io.github.shiiion.primehack/releases/download/{VERSION}/RetroDECK-primehack-Artifact.tar.gz",
+      "source_url_aarch64": "https://github.com/terafin/components/releases/download/aarch64-primehack-master-230724.27/primehack-master-230724.27-linux-aarch64.tar.gz",
+      "version_aarch64": "master-230724.27",
       "source_type": "github_release",
       "version": "$PRIMEHACK_DESIRED_VERSION",
       "extraction_type": "archive",

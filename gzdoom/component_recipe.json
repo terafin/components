@@ -2,9 +2,13 @@
   "gzdoom": [
     {
       "source_url": "$REPO_ROOT/$COMPONENT_NAME",
+      "source_url_aarch64": "https://github.com/terafin/components/releases/download/aarch64-gzdoom-4.14.2/gzdoom-4.14.2-linux-aarch64.tar.gz",
+      "source_type_aarch64": "github_release",
+      "version_aarch64": "4.14.2",
       "source_type": "local",
       "version": "$GZDOOM_DESIRED_VERSION",
       "extraction_type": "local",
+      "extraction_type_aarch64": "archive",
       "assets": [
         {
           "type": "dir",
@@ -74,6 +78,73 @@
         {
           "type": "dir",
           "source": "rd_assets/gzdoom_release/doc",
+          "dest": "doc"
+        }
+      ],
+      "assets_aarch64": [
+        {
+          "type": "dir",
+          "source": "bin",
+          "dest": "bin"
+        },
+        {
+          "type": "create",
+          "dest": "component_version",
+          "contents": "$SOURCE_VERSION"
+        },
+        {
+          "type": "dir",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/rd_assets/rd_config",
+          "dest": "rd_config"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/rd_assets/gzdoom.sh",
+          "dest": "bin"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_functions.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_launcher.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_manifest.json",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_recipe.json",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_prepare.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "file",
+          "source": "$REPO_ROOT/$COMPONENT_NAME/component_update.sh",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "dir",
+          "source": "share",
+          "dest": "share"
+        },
+        {
+          "type": "dir",
+          "source": "shared-libs",
+          "dest": "shared-libs"
+        },
+        {
+          "type": "dir",
+          "source": "doc",
           "dest": "doc"
         }
       ]

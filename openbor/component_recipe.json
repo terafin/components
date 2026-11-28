@@ -2,9 +2,12 @@
   "openbor": [
     {
       "source_url": "https://github.com/DCurrent/openbor/releases/download/{VERSION}/OpenBOR-Linux-x64-v4.0.Build.*.AppImage",
+      "source_url_aarch64": "https://github.com/terafin/components/releases/download/aarch64-openbor-v7533/openbor-v7533-linux-aarch64.tar.gz",
+      "version_aarch64": "v7533",
       "source_type": "github_release",
       "version": "$OPENBOR_DESIRED_VERSION",
       "extraction_type": "appimage",
+      "extraction_type_aarch64": "archive",
       "assets": [
         {
           "type": "dir",
@@ -55,6 +58,18 @@
         },
         {
           "library": "libvpx.so.5",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        }
+      ],
+      "libs_aarch64": [
+        {
+          "library": "libSDL2_gfx-1.0.so.0",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        },
+        {
+          "library": "libvpx.so.9",
           "source": "usr/lib",
           "dest": "shared-libs"
         }
