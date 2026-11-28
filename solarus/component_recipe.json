@@ -2,6 +2,9 @@
   "solarus": [
     {
       "source_url": "https://gitlab.com/solarus-games/solarus/-/releases/solarus-launcher-*-linux-x64.tar.gz",
+      "source_url_aarch64": "https://github.com/terafin/components/releases/download/aarch64-solarus-v2.1.3/solarus-v2.1.3-linux-aarch64.tar.gz",
+      "source_type_aarch64": "github_release",
+      "version_aarch64": "v2.1.3",
       "source_type": "gitlab-release",
       "version": "$SOLARUS_DESIRED_VERSION",
       "extraction_type": "archive",
@@ -36,12 +39,64 @@
           "source": "$REPO_ROOT/$COMPONENT_NAME/component_prepare.sh",
           "dest": "$COMPONENT_ARTIFACT_ROOT"
         }
+      ],
+      "assets_aarch64": [
+        {
+          "type": "dir",
+          "source": "usr/bin",
+          "dest": "bin"
+        },
+        {
+          "type": "dir",
+          "source": "$REPO_ROOT/$COMPONENT_NAME",
+          "dest": "$COMPONENT_ARTIFACT_ROOT"
+        },
+        {
+          "type": "create",
+          "dest": "component_version",
+          "contents": "$SOURCE_VERSION"
+        }
+      ],
+      "libs_aarch64": [
+        {
+          "library": "libsolarus.so.2.1.3",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        },
+        {
+          "library": "libSDL2_image-2.0.so.0",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        },
+        {
+          "library": "libSDL2_ttf-2.0.so.0",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        },
+        {
+          "library": "libluajit-5.1.so.2",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        },
+        {
+          "library": "libmodplug.so.1",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        },
+        {
+          "library": "libphysfs.so.3.0.2",
+          "source": "usr/lib",
+          "dest": "shared-libs"
+        }
       ]
     },
     {
       "source_url": "$EXTRACTED_PATH/solarus-launcher-v*-linux-x64.AppImage",
       "source_type": "local",
       "extraction_type": "appimage",
+      "arches": [
+        "x86_64"
+      ],
       "assets": [
         {
           "type": "dir",
