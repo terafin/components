@@ -55,16 +55,16 @@ if [[ "$action" == "reset" ]]; then # Run reset-only commands
 
   # MISC Assets
 
-  cp -rf "$retroarch_extras_path/cannonball" "$bios_path/cannonball"
-  cp -rf "$retroarch_extras_path/dinothawr" "$bios_path/dinothawr"
-  cp -rf "$retroarch_extras_path/DirkSimple" "$bios_path/DirkSimple"
-  cp -rf "$retroarch_extras_path/dolphin-emu" "$bios_path/dolphin-emu"
+  mkdir -p "$bios_path/cannonball" && cp -rf "$retroarch_extras_path/cannonball/." "$bios_path/cannonball/"
+  mkdir -p "$bios_path/dinothawr" && cp -rf "$retroarch_extras_path/dinothawr/." "$bios_path/dinothawr/"
+  mkdir -p "$bios_path/DirkSimple" && cp -rf "$retroarch_extras_path/DirkSimple/." "$bios_path/DirkSimple/"
+  mkdir -p "$bios_path/dolphin-emu" && cp -rf "$retroarch_extras_path/dolphin-emu/." "$bios_path/dolphin-emu/"
   cp -rf "$retroarch_extras_path/ecwolf.pk3" "$bios_path/ecwolf.pk3"
-  cp -rf "$retroarch_extras_path/nxengine" "$bios_path/nxengine"
-  cp -rf "$retroarch_extras_path/PPSSPP" "$bios_path/PPSSPP"
+  mkdir -p "$bios_path/nxengine" && cp -rf "$retroarch_extras_path/nxengine/." "$bios_path/nxengine/"
+  mkdir -p "$bios_path/PPSSPP" && cp -rf "$retroarch_extras_path/PPSSPP/." "$bios_path/PPSSPP/"
   cp -rf "$retroarch_extras_path/prboom.wad" "$bios_path/prboom.wad"
-  cp -rf "$retroarch_extras_path/qemu" "$bios_path/qemu"
-  cp -rf "$retroarch_extras_path/xrick" "$bios_path/xrick"
+  mkdir -p "$bios_path/qemu" && cp -rf "$retroarch_extras_path/qemu/." "$bios_path/qemu/"
+  mkdir -p "$bios_path/xrick" && cp -rf "$retroarch_extras_path/xrick/." "$bios_path/xrick/"
 
   # MAME BIOS Directories
   cp -rf "$retroarch_extras_path/mame2003" "$bios_path/mame2003"
@@ -119,9 +119,9 @@ if [[ "$action" == "reset" ]]; then # Run reset-only commands
   log i "Preparing MSX / SVI / ColecoVision / SG-1000 LIBRETRO"
   log i "-----------------------------------------------------------"
   log i "Copying \"$retroarch_extras_path/MSX/Databases\" in \"$bios_path/Databases\""
-  cp -rf "$retroarch_extras_path/MSX/Databases" "$bios_path/Databases"
+  mkdir -p "$bios_path/Databases" && cp -rf "$retroarch_extras_path/MSX/Databases/." "$bios_path/Databases/"
   log i "Copying \"$retroarch_extras_path/MSX/Machines\" in \"$bios_path/Machines\""
-  cp -rf "$retroarch_extras_path/MSX/Machines" "$bios_path/Machines"
+  mkdir -p "$bios_path/Machines" && cp -rf "$retroarch_extras_path/MSX/Machines/." "$bios_path/Machines/"
 
   # AMIGA
   log i "-----------------------------------------------------------"
